@@ -65,13 +65,14 @@ services:
     volumes:
       - ./wallet:/wallet:ro
 
-  bff:
+    bff:
     build: ./jars/bff
     image: andesstay/bff
     restart: unless-stopped
     depends_on: [catalog, reservations, audit, report]
     environment:
       <<: *common-env
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
       CATALOG_SERVICE_URL: http://catalog:8081
       RESERVATIONS_SERVICE_URL: http://reservations:8082
       AUDIT_SERVICE_URL: http://audit:8085
